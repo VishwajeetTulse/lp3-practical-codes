@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP3 practical exam guide</title>
+<meta name="claude:search" content="A study guide for the Laboratory Practice III practical exam covering 15 practicals: algorithms in C++, machine learning notebooks and blockchain with MetaMask and Solidity. Each practical explains what the code does, the concepts behind it, the actual results and likely viva questions with answers. Dark blue route-map style revision notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--ink:#f3f8fd;--mute:#b6cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--panel:#0e3158;--line:#244f7c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1{font-weight:300;font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:300;font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0 0 6px}
+h3{font-size:19px;font-weight:700;margin:26px 0 8px;color:var(--sky)}
+h4{font-size:16.5px;font-weight:700;margin:16px 0 4px}
+p,li{max-width:72ch}
+p{margin:6px 0 10px}
+ul,ol{padding-left:22px;margin:6px 0 12px}
+li{margin:3px 0}
+.lede{font-size:19px;color:var(--mute);max-width:60ch;margin-bottom:26px}
+b,strong{font-weight:700}
+.hot{color:var(--pink);font-weight:700}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:13.5px;line-height:1.5;background:#071a2e;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0;font-size:inherit}
+.code{margin:8px 0 14px}
+.code button{display:block;margin:0 0 4px auto;font:600 13px "Hanken Grotesk",sans-serif;color:var(--bg);background:var(--sky);border:0;border-radius:6px;padding:0 14px;min-height:34px;cursor:pointer}
+.code button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+/* route map */
+.map{display:grid;gap:14px;margin-top:8px}
+.strip{background:var(--panel);border-radius:14px;padding:18px clamp(14px,2.4vw,26px)}
+.strip:first-child{padding-block:26px}
+.strip .name{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:14px}
+.strip .name b{font-size:22px}
+.strip .name span{color:var(--mute);font-size:15px}
+.stops{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stops::before{content:"";position:absolute;left:6px;right:6px;top:9px;height:4px;border-radius:2px;background:var(--line)}
+.stop{position:relative;padding-top:26px;text-decoration:none;color:var(--ink)}
+.stop::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--sky)}
+.stop.c::before{border-color:var(--pink)}
+.stop b{display:block;font-size:15px}
+.stop span{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+@media(max-width:600px){.stops{grid-template-columns:1fr 1fr}.stops::before{display:none}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.96);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.scroll a:hover{background:var(--panel)}
+@media(max-width:900px){nav{position:static}}
+/* sections */
+section.p{border-top:1px solid var(--line)}
+.tag{color:var(--mute);font-size:15px;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 34px;margin:10px 0 14px}
+.fig b{display:block;font-size:34px;font-weight:300;line-height:1.1;color:var(--sky)}
+.fig.pk b{color:var(--pink)}
+.fig span{color:var(--mute);font-size:14px}
+.bars{margin:8px 0 16px;display:grid;gap:8px;max-width:720px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--sky)}
+.bar i.pk{background:var(--pink)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.cm{display:inline-grid;grid-template-columns:auto auto auto;gap:3px;font-size:14px;margin:6px 24px 14px 0;vertical-align:top}
+.cm div{padding:6px 10px;text-align:center}
+.cm .h{color:var(--mute);font-size:13px}
+.cm .v{background:var(--panel);border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums;min-width:66px}
+.cm .ok{background:#12456f}
+.cm caption,.cm .t{grid-column:1/-1;text-align:left;padding:0 0 4px;font-weight:700}
+.scrollt{overflow-x:auto;margin:8px 0 14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--sky);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+.qa{display:grid;gap:10px;margin:8px 0 6px}
+.qa div{background:var(--panel);border-radius:10px;padding:10px 14px}
+.qa b{display:block;color:var(--ink)}
+.qa span{color:var(--mute)}
+.note{border-left:4px solid var(--pink);padding:6px 0 6px 14px;margin:12px 0;max-width:76ch}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>LP3 practical exam guide</h1>
+<p class="lede">What each of your 15 practicals does, the idea behind it, the exact results your code produced, and the viva questions you are most likely to get.</p>
+<div class="map">
+  <div class="strip">
+    <div class="name"><b>Group A</b><span>Design and analysis of algorithms, C++</span></div>
+    <div class="stops">
+      <a class="stop" href="#a1"><b>A1 Fibonacci</b><span>Recursive vs iterative, step count</span></a>
+      <a class="stop" href="#a2"><b>A2 Huffman</b><span>Greedy prefix codes</span></a>
+      <a class="stop" href="#a3"><b>A3 Fractional knapsack</b><span>Greedy by profit/weight</span></a>
+      <a class="stop" href="#a4"><b>A4 0-1 knapsack</b><span>Dynamic programming table</span></a>
+      <a class="stop" href="#a5"><b>A5 n-Queens</b><span>Backtracking</span></a>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="name"><b>Group B</b><span>Machine learning, Python notebooks</span></div>
+    <div class="stops">
+      <a class="stop" href="#b1"><b>B1 Uber fare</b><span>Linear regression vs random forest</span></a>
+      <a class="stop" href="#b2"><b>B2 Email spam</b><span>KNN vs SVM</span></a>
+      <a class="stop" href="#b3"><b>B3 Bank churn</b><span>Neural network (Keras)</span></a>
+      <a class="stop" href="#b4"><b>B4 Diabetes KNN</b><span>Confusion matrix metrics</span></a>
+      <a class="stop" href="#b5"><b>B5 Gradient descent</b><span>Local minimum of (x+5)²</span></a>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="name"><b>Group C</b><span>Blockchain, MetaMask and Solidity</span></div>
+    <div class="stops">
+      <a class="stop c" href="#c1"><b>C1 Spending Ether</b><span>Gas and transaction fee</span></a>
+      <a class="stop c" href="#c2"><b>C2 MetaMask wallet</b><span>Keys, phrase, address</span></a>
+      <a class="stop c" href="#c3"><b>C3 Bank contract</b><span>Deposit, withdraw, balance</span></a>
+      <a class="stop c" href="#c4"><b>C4 Survey report</b><span>Blockchain types, use cases</span></a>
+      <a class="stop c" href="#c5"><b>C5 Student data</b><span>Struct, array, fallback, gas</span></a>
+    </div>
+  </div>
+</div>
+</div>
+</header>
+
+<nav><div class="scroll">
+<a href="#a1">A1</a><a href="#a2">A2</a><a href="#a3">A3</a><a href="#a4">A4</a><a href="#a5">A5</a>
+<a href="#b1">B1</a><a href="#b2">B2</a><a href="#b3">B3</a><a href="#b4">B4</a><a href="#b5">B5</a>
+<a href="#c1">C1</a><a href="#c2">C2</a><a href="#c3">C3</a><a href="#c4">C4</a><a href="#c5">C5</a>
+<a href="#exam">Exam day</a>
+</div></nav>
+
+<!-- ===================== A1 ===================== -->
+<section class="band p" id="a1"><div class="wrap">
+<h2>A1 Fibonacci: recursion repeats work, iteration does not</h2>
+<p class="tag">Group A, Assignment 1 · <code>fibonacci.cpp</code> · Write recursive and non-recursive programs for Fibonacci numbers and analyse their time and space complexity.</p>
+<div class="cols">
+<div>
+<h3>What the program does</h3>
+<ol>
+<li>Reads <code>n</code>.</li>
+<li><b>Iterative:</b> starts with <code>a = 0, b = 1</code> and loops <code>n</code> times, printing <code>a</code> and moving forward with <code>next = a + b; a = b; b = next</code>. After the loop <code>a</code> holds F(n).</li>
+<li><b>Recursive:</b> <code>fib(n)</code> returns <code>n</code> when <code>n ≤ 1</code>, otherwise <code>fib(n-1) + fib(n-2)</code>. A global counter <code>steps</code> is increased on every call.</li>
+<li>Prints the series, F(n) from both methods, and the step counts (iterative steps = n, recursive steps = number of calls).</li>
+</ol>
+<div class="code"><pre><code>int fib(int n) {
+    steps++;
+    if (n &lt;= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}</code></pre></div>
+<h3>Concepts</h3>
+<p><b>Fibonacci series:</b> F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2) → 0, 1, 1, 2, 3, 5, 8, 13, 21, 34 …</p>
+<p><b>Why recursion is slow:</b> the call tree branches in two at every level and recomputes the same values again and again (overlapping sub-problems). fib(5) calls fib(3) twice and fib(2) three times. The number of calls is exactly <b>2·F(n+1) − 1</b>, which grows like 1.618ⁿ (the golden ratio), usually written as <b>O(2ⁿ)</b>.</p>
+<p><b>Why iteration is fast:</b> each value is computed once, from the two before it: <b>O(n) time</b> and <b>O(1) space</b> (only two variables).</p>
+<p><b>Space of recursion:</b> O(n), because the deepest chain of calls waiting on the stack is n long.</p>
+<p><b>Step count</b> is a way to measure complexity without a stopwatch: count how many times the basic operation runs.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="bars">
+<div class="bar"><span>n = 7 recursive</span><i class="pk" style="width:0.2%"></i><em>41</em></div>
+<div class="bar"><span>n = 9 recursive</span><i class="pk" style="width:0.5%"></i><em>109</em></div>
+<div class="bar"><span>n = 20 recursive</span><i class="pk" style="width:100%"></i><em>21,891</em></div>
+<div class="bar"><span>n = 20 iterative</span><i style="width:0.4%;min-width:3px"></i><em>20</em></div>
+</div>
+<p>F(7) = 13, F(9) = 34, F(20) = 6,765, the same from both methods. For n = 20 recursion makes 21,891 calls where the loop takes 20 steps. Check: 2·F(21) − 1 = 2·10,946 − 1 = 21,891.</p>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Method</th><th>Time</th><th>Space</th></tr></thead>
+<tbody>
+<tr><td>Recursive</td><td>O(2ⁿ)</td><td>O(n) call stack</td></tr>
+<tr><td>Iterative (your code)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>DP with an array / memoization</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Matrix power</td><td>O(log n)</td><td>O(log n)</td></tr>
+</tbody></table></div>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why is recursive Fibonacci exponential?</b><span>Each call makes two more calls and the same sub-problems are solved many times, so the number of calls roughly doubles with n.</span></div>
+<div><b>How can recursion be made fast?</b><span>Memoization: store each F(i) the first time it is computed and reuse it. That makes it O(n).</span></div>
+<div><b>What is the golden ratio?</b><span>F(n+1)/F(n) approaches φ = (1 + √5)/2 ≈ 1.618.</span></div>
+<div><b>What happens for large n?</b><span><code>int</code> overflows after F(46); use <code>long long</code> (up to F(92)) or big integers.</span></div>
+<div><b>Where is Fibonacci used?</b><span>Fibonacci search, Fibonacci heaps, the worst case of Euclid's GCD algorithm, and patterns in nature.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== A2 ===================== -->
+<section class="band p" id="a2"><div class="wrap">
+<h2>A2 Huffman encoding: always merge the two rarest symbols</h2>
+<p class="tag">Group A, Assignment 2 · <code>huffman.cpp</code> · Implement Huffman encoding using a greedy strategy.</p>
+<div class="cols">
+<div>
+<h3>What the program does</h3>
+<ol>
+<li>Reads the number of characters and each character with its frequency.</li>
+<li>Puts every character as a leaf <code>Node</code> into a <code>priority_queue</code>. The <code>Compare</code> struct returns <code>a-&gt;freq &gt; b-&gt;freq</code>, which turns C++'s default max-heap into a <b>min-heap</b> (smallest frequency on top).</li>
+<li>While more than one node is left: pop the two smallest, make a new internal node <code>'$'</code> with frequency = their sum, left = first, right = second, and push it back.</li>
+<li>The last node is the root. <code>print()</code> walks the tree adding <b>0 for left, 1 for right</b>; at a leaf it prints the character and its code.</li>
+</ol>
+<div class="code"><pre><code>while (pq.size() &gt; 1) {
+    Node* l = pq.top(); pq.pop();
+    Node* r = pq.top(); pq.pop();
+    pq.push(new Node{'$', l-&gt;freq + r-&gt;freq, l, r});
+}</code></pre></div>
+<h3>Concepts</h3>
+<p><b>Greedy method:</b> make the choice that looks best right now and never undo it. Here the greedy choice is "combine the two least frequent symbols". For Huffman this greedy choice is proven to give an <b>optimal</b> code.</p>
+<p><b>Variable-length coding:</b> frequent characters get short codes, rare ones get long codes, so the total number of bits is minimised. It is <b>lossless</b> compression.</p>
+<p><b>Prefix rule:</b> no code is a prefix of another (characters only sit at leaves), so a bit stream decodes in exactly one way without separators.</p>
+<p><b>Complexity:</b> n − 1 merges, each with heap operations of O(log n) → <b>O(n log n)</b>.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<p>The manual's string <b>BCAADDDCCACACAC</b> (B 1, C 6, A 5, D 3):</p>
+<div class="scrollt"><table>
+<thead><tr><th>Char</th><th>Freq</th><th>Code</th><th class="n">Bits</th></tr></thead>
+<tbody>
+<tr><td>C</td><td>6</td><td><code>0</code></td><td class="n">6 × 1 = 6</td></tr>
+<tr><td>A</td><td>5</td><td><code>11</code></td><td class="n">5 × 2 = 10</td></tr>
+<tr><td>D</td><td>3</td><td><code>101</code></td><td class="n">3 × 3 = 9</td></tr>
+<tr><td>B</td><td>1</td><td><code>100</code></td><td class="n">1 × 3 = 3</td></tr>
+</tbody></table></div>
+<div class="figs">
+<div class="fig"><b>120</b><span>bits with 8-bit ASCII (15 × 8)</span></div>
+<div class="fig pk"><b>28</b><span>bits with Huffman codes</span></div>
+</div>
+<p><b>How the tree formed:</b> B(1) + D(3) → 4; 4 + A(5) → 9; C(6) + 9 → 15 (root). So C hangs directly off the root (code 0) and B, D are deepest.</p>
+<p>Second example (a 10, e 15, i 12, o 3, u 4, s 13, t 1): codes i 00, s 01, e 10, a 111, u 1100, o 11011, t 11010. Total = 146 bits, average 146 / 58 ≈ 2.52 bits per character instead of 3 for fixed-length.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why is Huffman called greedy?</b><span>At each step it picks the two lowest-frequency nodes without looking ahead.</span></div>
+<div><b>Why a min-heap?</b><span>It gives the two smallest frequencies in O(log n) each time.</span></div>
+<div><b>Is the Huffman code unique?</b><span>No. Ties and left/right choices can give different codes, but the total bits stay the same (all optimal).</span></div>
+<div><b>How is a message decoded?</b><span>Start at the root, go left on 0 and right on 1; when a leaf is reached, output its character and restart from the root.</span></div>
+<div><b>Where is it used?</b><span>ZIP/DEFLATE, JPEG, MP3, PNG compression.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== A3 ===================== -->
+<section class="band p" id="a3"><div class="wrap">
+<h2>A3 Fractional knapsack: fill by best profit per kg</h2>
+<p class="tag">Group A, Assignment 3 · <code>fractional_knapsack.cpp</code> · Solve a fractional knapsack problem using a greedy method.</p>
+<div class="cols">
+<div>
+<h3>What the program does</h3>
+<ol>
+<li>Reads n items (profit, weight) and the capacity.</li>
+<li>Sorts the items by <b>profit / weight</b> in decreasing order using the <code>check</code> comparator.</li>
+<li>For each item takes <code>fraction = min(1, capacity / weight)</code>: the whole item if it fits, otherwise only the part that fits. Capacity and total profit are updated.</li>
+<li>Stops after the first partial item, because the bag is then full.</li>
+</ol>
+<div class="code"><pre><code>double fraction = min(1.0, capacity / i.weight);
+capacity -= fraction * i.weight;
+total += fraction * i.profit;</code></pre></div>
+<h3>Concepts</h3>
+<p><b>Knapsack problem:</b> choose items so total profit is maximum without exceeding capacity W. In the <b>fractional</b> version items can be cut (like gold dust), so 0 ≤ xᵢ ≤ 1.</p>
+<p><b>Greedy choice:</b> highest profit-to-weight ratio first. Of the three greedy rules (max profit, min weight, max ratio) only the <b>ratio</b> rule is always optimal for the fractional problem.</p>
+<p><b>Complexity:</b> sorting O(n log n) + one pass O(n) = <b>O(n log n)</b>; extra space O(1).</p>
+</div>
+<div>
+<h3>Your results</h3>
+<p><b>Example 1</b> (capacity 60): ratios item 1 = 6, item 2 = 4, item 5 = 3.6, item 4 = 3.5, item 3 = 3.</p>
+<div class="bars">
+<div class="bar"><span>Item 1 (5 kg)</span><i style="width:100%"></i><em>full</em></div>
+<div class="bar"><span>Item 2 (10 kg)</span><i style="width:100%"></i><em>full</em></div>
+<div class="bar"><span>Item 5 (25 kg)</span><i style="width:100%"></i><em>full</em></div>
+<div class="bar"><span>Item 4 (22 kg)</span><i class="pk" style="width:90.9%"></i><em>20/22</em></div>
+</div>
+<div class="figs">
+<div class="fig"><b>230</b><span>max profit, capacity 60 (30 + 40 + 90 + 70)</span></div>
+<div class="fig"><b>240</b><span>max profit, manual example (W = 50)</span></div>
+</div>
+<p>Manual example: (60, 10), (100, 20), (120, 30), W = 50 → items 1 and 2 fully, then 2/3 of item 3 → 60 + 100 + 80 = 240. The 0-1 version of the same items gives only 220 (see A4).</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why does greedy work for fractional but not 0-1 knapsack?</b><span>When items can be split the bag is always filled completely with the best ratio. In 0-1, taking the best-ratio item can leave unusable space, so greedy can miss the optimum.</span></div>
+<div><b>What if two items have the same ratio?</b><span>Either can go first; the total profit is the same.</span></div>
+<div><b>What is the greedy-choice property?</b><span>A locally best choice can always be extended to a globally optimal solution.</span></div>
+<div><b>Real use?</b><span>Loading divisible goods (grain, fuel, liquids), resource allocation, budget allocation.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== A4 ===================== -->
+<section class="band p" id="a4"><div class="wrap">
+<h2>A4 0-1 knapsack: a table of best answers for every capacity</h2>
+<p class="tag">Group A, Assignment 4 · <code>knapsack_01.cpp</code> · Solve a 0-1 knapsack problem using dynamic programming or branch and bound.</p>
+<div class="cols">
+<div>
+<h3>What the program does</h3>
+<ol>
+<li>Reads profits <code>p[i]</code>, weights <code>w[i]</code> (from index 1) and capacity.</li>
+<li>Builds <code>dp[i][j]</code> = best profit using the first i items with capacity j. Row 0 and column 0 are 0.</li>
+<li>For each cell: skip item i (<code>dp[i-1][j]</code>) or, if it fits, take it (<code>p[i] + dp[i-1][j-w[i]]</code>), whichever is larger. Prints the whole table.</li>
+<li>Answer is <code>dp[n][capacity]</code>. To find the items it walks back from the last cell: if <code>dp[i][j] != dp[i-1][j]</code> item i was taken, so it prints i and reduces j by w[i].</li>
+</ol>
+<div class="code"><pre><code>dp[i][j] = dp[i - 1][j];
+if (w[i] &lt;= j)
+    dp[i][j] = max(dp[i][j], p[i] + dp[i - 1][j - w[i]]);</code></pre></div>
+<h3>Concepts</h3>
+<p><b>0-1 knapsack:</b> each item is taken whole (xᵢ = 1) or left (xᵢ = 0). Brute force tries all 2ⁿ subsets.</p>
+<p><b>Dynamic programming</b> fits because the problem has <b>optimal substructure</b> (the best answer is built from best answers of smaller capacities) and <b>overlapping sub-problems</b> (the same (i, j) pairs are needed many times). DP solves each pair once and stores it.</p>
+<p><b>Complexity:</b> <b>O(n·W)</b> time and space. This is called <b>pseudo-polynomial</b>: it depends on the value of W, not just the input size.</p>
+<p><b>Branch and bound</b> (the other method in the title) explores a tree of include/exclude decisions and cuts off any branch whose upper bound (computed with the fractional greedy) cannot beat the best answer found so far.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<p><b>Example 1:</b> items (3, 2), (4, 3), (5, 4), (6, 5), capacity 5.</p>
+<div class="scrollt"><table>
+<thead><tr><th>i \ j</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td class="hot">7</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>4</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td class="hot">7</td></tr>
+</tbody></table></div>
+<p>Max profit <b>7</b>, items selected <b>2 and 1</b> (weights 3 + 2 = 5). Trace: dp[4][5] = dp[3][5] = dp[2][5] = 7, so items 4 and 3 are skipped; dp[2][5] ≠ dp[1][5] so item 2 is taken (j becomes 2); dp[1][2] ≠ dp[0][2] so item 1 is taken.</p>
+<p><b>Example 2:</b> the manual's items scaled down: (60, 1), (100, 2), (120, 3), capacity 5 → max profit <b>220</b>, items 3 and 2. With the manual's real weights (10, 20, 30) and W = 50 the answer is the same 220.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why not greedy for 0-1 knapsack?</b><span>For the manual's items greedy by ratio picks items 1 and 2 (160) and cannot fit item 3; the optimum is items 2 and 3 (220).</span></div>
+<div><b>What is the recurrence?</b><span>dp[i][j] = max(dp[i-1][j], p[i] + dp[i-1][j-w[i]]) if w[i] ≤ j, else dp[i-1][j].</span></div>
+<div><b>Can space be reduced?</b><span>Yes, to one row of size W+1 if j is looped from W down to w[i], but then items cannot be traced back.</span></div>
+<div><b>DP vs divide and conquer?</b><span>Divide and conquer solves independent sub-problems; DP is used when sub-problems overlap, and stores their answers.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== A5 ===================== -->
+<section class="band p" id="a5"><div class="wrap">
+<h2>A5 n-Queens: place, check, and step back when stuck</h2>
+<p class="tag">Group A, Assignment 5 · <code>n_queens.cpp</code> · Design an n-Queens matrix with the first queen placed; use backtracking to place the rest.</p>
+<div class="cols">
+<div>
+<h3>What the program does</h3>
+<ol>
+<li>Reads n and the column (1 to n) of the first queen; rejects a column outside that range.</li>
+<li><code>col[r]</code> stores the column of the queen in row r, so there is exactly one queen per row. The first queen is fixed: <code>col[0] = first - 1</code>.</li>
+<li><code>solve(1)</code> tries each column of row 1; if <code>isSafe</code>, it places the queen and recurses to the next row. If no column works it returns false, and the previous row moves its queen to the next column: that is <b>backtracking</b>.</li>
+<li>When r == n all queens are placed and the board is printed with Q and x.</li>
+</ol>
+<div class="code"><pre><code>bool isSafe(int r, int c) {
+    for (int i = 0; i &lt; r; i++)
+        if (col[i] == c || abs(col[i] - c) == r - i) return false;
+    return true;
+}</code></pre></div>
+<p><code>col[i] == c</code> checks the same column. <code>|col[i] − c| == r − i</code> checks both diagonals: on a diagonal the column difference equals the row difference. Rows never clash because each row gets one queen.</p>
+<h3>Concepts</h3>
+<p><b>Backtracking</b> builds a solution step by step and abandons a partial solution as soon as it cannot lead to a valid one, going back to the last choice point. It searches a <b>state-space tree</b> but prunes dead branches.</p>
+<p><b>Complexity:</b> worst case <b>O(n!)</b> (n choices in the first row, fewer in each next row); space O(n) for <code>col</code> and the recursion.</p>
+<p>No solution exists for n = 2 and 3. n = 4 has 2 solutions, n = 8 has 92.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="scrollt"><table>
+<thead><tr><th>Input</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>n = 4, first queen column 3</td><td>Queens in columns <b>3, 1, 4, 2</b> (one of the two 4-queen solutions)</td></tr>
+<tr><td>n = 8, column 1</td><td>Columns <b>1, 5, 8, 6, 3, 7, 2, 4</b></td></tr>
+<tr><td>n = 4, column 1</td><td class="hot">No solution exists</td></tr>
+<tr><td>n = 8, column 9</td><td class="hot">Column must be between 1 and 8</td></tr>
+</tbody></table></div>
+<pre>x x Q x
+Q x x x
+x x x Q
+x Q x x</pre>
+<p>Why n = 4 with column 1 fails: both 4-queen solutions, (2, 4, 1, 3) and (3, 1, 4, 2), have the first queen in column 2 or 3, so fixing it in column 1 makes every branch fail.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>What is backtracking?</b><span>Trying a choice, and undoing it to try the next one when it leads to a dead end.</span></div>
+<div><b>Backtracking vs branch and bound?</b><span>Backtracking uses depth-first search to find feasible solutions; branch and bound uses bounds (often breadth-first or best-first) to find an optimal one.</span></div>
+<div><b>Why only check rows above?</b><span>Rows below are still empty, so only already-placed queens can attack.</span></div>
+<div><b>How to get all solutions?</b><span>Do not stop at the first; print the board when r == n and keep trying the next columns.</span></div>
+<div><b>Other backtracking problems?</b><span>Sum of subsets, graph colouring, Hamiltonian cycle, Sudoku.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== B1 ===================== -->
+<section class="band p" id="b1"><div class="wrap">
+<h2>B1 Uber fares: random forest predicts better than a straight line</h2>
+<p class="tag">Group B, Assignment 1 · <code>uber_fare_prediction_college.ipynb</code> · Pre-process the data, find outliers, check correlation, build linear regression and random forest regression, compare R², RMSE.</p>
+<div class="cols">
+<div>
+<h3>What the notebook does</h3>
+<ol>
+<li><b>Load</b> <code>uber.csv</code>: 200,000 rides with fare, pickup time, pickup/drop-off longitude and latitude and passenger count. <code>describe()</code> shows impossible values (fare −52 to 499, passenger count up to 208).</li>
+<li><b>Pre-process:</b> drop <code>Unnamed: 0</code> and <code>key</code>; fill the one missing drop-off coordinate with the median; split <code>pickup_datetime</code> into hour, day, month, year, day of week; keep rows with valid coordinates (|lat| ≤ 90, |long| ≤ 180) → 199,988 rows.</li>
+<li><b>Outliers:</b> box plots show them; every column is clipped to <b>[Q1 − 1.5·IQR, Q3 + 1.5·IQR]</b> (values outside are set to the whisker, not deleted).</li>
+<li><b>Distance:</b> the <b>Haversine formula</b> gives the km between pickup and drop-off; trips of 1 to 130 km are kept → 163,028 rows, 12 columns.</li>
+<li><b>Correlation:</b> a seaborn heatmap of <code>df.corr()</code>. Fare is most correlated with distance (about 0.80).</li>
+<li><b>Models:</b> 67 % train / 33 % test (<code>random_state=42</code>); <code>LinearRegression</code> and <code>RandomForestRegressor(n_estimators=100)</code>; R², MSE and RMSE are printed.</li>
+</ol>
+<h3>Concepts</h3>
+<p><b>Linear regression:</b> fits y = b₀ + b₁x₁ + … + bₙxₙ by least squares (minimises Σ(y − ŷ)²). Fast and explainable, but only models straight-line relationships.</p>
+<p><b>Random forest regression:</b> an <b>ensemble</b> of decision trees. Each tree is trained on a random bootstrap sample (bagging) and considers random features at each split; the prediction is the <b>average</b> of all trees. It captures non-linear patterns and averaging reduces overfitting.</p>
+<p><b>IQR method:</b> IQR = Q3 − Q1; anything beyond 1.5·IQR from the box is an outlier. Example: fares 4, 6, 7, 8, 9, 12, 60 → Q1 = 6, Q3 = 12, IQR = 6, upper whisker 21, so 60 becomes 21.</p>
+<p><b>Haversine:</b> great-circle distance on a sphere: a = sin²(Δφ/2) + cos φ₁·cos φ₂·sin²(Δλ/2), d = 2R·asin(√a), R = 6371 km.</p>
+<p><b>Correlation:</b> Pearson r between −1 and +1; +1 means both rise together.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="bars">
+<div class="bar"><span>R² linear</span><i style="width:68.17%"></i><em>0.6817</em></div>
+<div class="bar"><span>R² random forest</span><i class="pk" style="width:82.97%"></i><em>0.8297</em></div>
+<div class="bar"><span>RMSE linear</span><i style="width:100%"></i><em>3.0093</em></div>
+<div class="bar"><span>RMSE random forest</span><i class="pk" style="width:73.1%"></i><em>2.2011</em></div>
+</div>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Model</th><th>R²</th><th>MSE</th><th>RMSE</th></tr></thead>
+<tbody>
+<tr><td>Linear regression</td><td>0.6817</td><td>9.0557</td><td>3.0093</td></tr>
+<tr><td>Random forest</td><td class="hot">0.8297</td><td class="hot">4.8450</td><td class="hot">2.2011</td></tr>
+</tbody></table></div>
+<p>Random forest explains about 83 % of the fare variation and its typical error is about $2.20, against 68 % and $3.01 for linear regression.</p>
+<p><b>Metrics:</b> MSE = (1/n)Σ(y − ŷ)²; RMSE = √MSE (same unit as fare, so easy to read); R² = 1 − SS_res/SS_tot (1 is perfect, 0 is as good as predicting the mean).</p>
+<div class="note">If the examiner compares with the journal: the journal shows R² 0.67 / 0.79. Your numbers are slightly higher because the manual's code filters distance with <code>|</code> (or), which removes nothing; your code uses <code>&amp;</code> (and), so trips outside 1 to 130 km are really removed.</div>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why did random forest win?</b><span>Fare depends on distance and time in non-linear ways; trees capture that, a single line cannot.</span></div>
+<div><b>What is an outlier and why treat it?</b><span>A value far from the rest (negative fares, 208 passengers). It pulls a regression line badly, so it is clipped or removed.</span></div>
+<div><b>What is bagging?</b><span>Bootstrap aggregating: train many models on random samples with replacement and average them.</span></div>
+<div><b>Why split train and test?</b><span>To measure performance on data the model has not seen, which shows overfitting.</span></div>
+<div><b>Why RMSE and not MSE?</b><span>RMSE is in the same unit as the fare, so it reads as "average error in dollars".</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== B2 ===================== -->
+<section class="band p" id="b2"><div class="wrap">
+<h2>B2 Email spam: SVM 93.8 % against KNN 80.1 %</h2>
+<p class="tag">Group B, Assignment 2 · <code>email_spam_classification_college.ipynb</code> · Classify email as Not Spam / Spam with K-Nearest Neighbours and Support Vector Machine and analyse their performance.</p>
+<div class="cols">
+<div>
+<h3>What the notebook does</h3>
+<ol>
+<li>Loads <code>emails.csv</code>: 5,172 emails × 3,002 columns (email name, 3,000 word counts, label <code>Prediction</code>). No missing values; 3,672 not spam and 1,500 spam.</li>
+<li>X = the 3,000 word counts, y = Prediction. Features are standardised with <code>StandardScaler</code> (mean 0, std 1) because both models depend on distances.</li>
+<li>70 % train (3,620) / 30 % test (1,552), <code>random_state=42</code>.</li>
+<li>Trains <code>KNeighborsClassifier(n_neighbors=7)</code> and <code>SVC(kernel='rbf', C=1, gamma='scale')</code>, prints accuracy, the confusion matrix and the classification report, and draws both matrices as heatmaps.</li>
+</ol>
+<h3>Concepts</h3>
+<p><b>Binary classification:</b> predict one of two classes, here normal (0) or abnormal (1).</p>
+<p><b>KNN:</b> a lazy, non-parametric learner. For a new email it finds the k = 7 nearest training emails by Euclidean distance and takes the majority vote. Odd k avoids ties; small k is noisy, large k underfits.</p>
+<p><b>SVM:</b> finds the hyperplane w·x + b = 0 with the <b>maximum margin</b> between classes. The closest points are the <b>support vectors</b>. <b>C</b> trades margin width against training errors. The <b>RBF kernel</b> K(x, x′) = exp(−γ‖x − x′‖²) maps data to a higher dimension where it becomes separable.</p>
+<p><b>Curse of dimensionality:</b> in 3,000 dimensions all points are far apart, so "nearest neighbour" means little; that is why KNN does worse here.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="cm"><div class="t">KNN (k = 7) · accuracy 0.8009</div><div></div><div class="h">Pred. not spam</div><div class="h">Pred. spam</div><div class="h">Not spam</div><div class="v ok">804</div><div class="v">293</div><div class="h">Spam</div><div class="v">16</div><div class="v ok">439</div></div>
+<div class="cm"><div class="t">SVM (RBF) · accuracy 0.9381</div><div></div><div class="h">Pred. not spam</div><div class="h">Pred. spam</div><div class="h">Not spam</div><div class="v ok">1091</div><div class="v">6</div><div class="h">Spam</div><div class="v">90</div><div class="v ok">365</div></div>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Spam class</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+<tbody>
+<tr><td>KNN</td><td>0.60</td><td class="hot">0.96</td><td>0.74</td></tr>
+<tr><td>SVM</td><td class="hot">0.98</td><td>0.80</td><td class="hot">0.88</td></tr>
+</tbody></table></div>
+<p><b>Reading it:</b> KNN catches almost every spam (recall 0.96) but wrongly flags 293 normal emails. SVM flags only 6 normal emails (precision 0.98) and misses 90 spams. For a spam filter, losing real mail is worse, so SVM is the better model.</p>
+<p><b>Formulas:</b> Accuracy = (TP + TN) / total; Precision = TP / (TP + FP); Recall = TP / (TP + FN); F1 = 2PR / (P + R).</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why scale the features?</b><span>KNN and RBF-SVM use distances; a word with large counts would otherwise dominate.</span></div>
+<div><b>What are support vectors?</b><span>The training points nearest the boundary; they alone decide the hyperplane.</span></div>
+<div><b>What is the kernel trick?</b><span>Computing similarity as if the data were in a higher dimension without actually transforming it.</span></div>
+<div><b>How to choose k in KNN?</b><span>Try several values with cross-validation or GridSearchCV and pick the best; keep it odd.</span></div>
+<div><b>Why is KNN slow at prediction?</b><span>It does no training; every prediction compares against all training points.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== B3 ===================== -->
+<section class="band p" id="b3"><div class="wrap">
+<h2>B3 Bank churn: a 121-weight network, then a fix for rare leavers</h2>
+<p class="tag">Group B, Assignment 3 · <code>bank_customer_churn_college.ipynb</code> · Build a neural-network classifier that predicts whether a customer leaves in the next 6 months.</p>
+<div class="cols">
+<div>
+<h3>What the notebook does (the manual's 5 steps)</h3>
+<ol>
+<li><b>Read</b> <code>Churn_Modelling.csv</code>: 10,000 customers × 14 columns; target <code>Exited</code> (7,963 stay, 2,037 leave).</li>
+<li><b>Features and target:</b> drop RowNumber, CustomerId, Surname (no predictive value); <code>get_dummies</code> turns Geography and Gender into 0/1 columns (<code>drop_first</code> avoids redundant columns) → 11 features. Split 70 / 30 (3,000 test).</li>
+<li><b>Normalise:</b> <code>StandardScaler</code> fitted on train only, then applied to test.</li>
+<li><b>Build the model:</b> Keras Sequential 11 → Dense(6, ReLU) → Dense(6, ReLU) → Dense(1, sigmoid); optimiser Adam, loss binary cross-entropy, 50 epochs, batch size 10.</li>
+<li><b>Accuracy and confusion matrix</b> on the test set (probability &gt; 0.5 means "leaves").</li>
+<li><b>Improvement:</b> larger network (64 and 32 neurons) with Dropout(0.3) and <code>class_weight={0: 1, 1: 2}</code>.</li>
+</ol>
+<h3>Concepts</h3>
+<p><b>Artificial neuron:</b> z = Σwᵢxᵢ + b, output = activation(z). Layers: input → hidden → output.</p>
+<p><b>ReLU</b> f(z) = max(0, z) in hidden layers; <b>sigmoid</b> f(z) = 1/(1 + e⁻ᶻ) at the output gives a probability between 0 and 1.</p>
+<p><b>Training:</b> forward pass → loss (binary cross-entropy −[y log p + (1−y) log(1−p)]) → backpropagation computes gradients → <b>Adam</b> (adaptive gradient descent) updates weights. One <b>epoch</b> = one pass over the training data; <b>batch size</b> = rows per weight update.</p>
+<p><b>Parameters:</b> 11·6 + 6 = 72, 6·6 + 6 = 42, 6·1 + 1 = 7 → <b>121</b>.</p>
+<p><b>Normalisation:</b> Balance (0 to 250,000) and Age (18 to 92) are put on the same scale so no feature dominates and training converges faster.</p>
+<p><b>Dropout</b> randomly switches off 30 % of neurons while training to reduce overfitting. <b>Class weights</b> make mistakes on the rare class (leavers) cost twice as much.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="cm"><div class="t">Basic model · accuracy 0.8673</div><div></div><div class="h">Pred. stays</div><div class="h">Pred. leaves</div><div class="h">Stays</div><div class="v ok">2318</div><div class="v">98</div><div class="h">Leaves</div><div class="v">300</div><div class="v ok">284</div></div>
+<div class="cm"><div class="t">Improved model · accuracy 0.8547</div><div></div><div class="h">Pred. stays</div><div class="h">Pred. leaves</div><div class="h">Stays</div><div class="v ok">2213</div><div class="v">203</div><div class="h">Leaves</div><div class="v">233</div><div class="v ok">351</div></div>
+<div class="bars">
+<div class="bar"><span>Leavers caught, basic</span><i style="width:48.6%"></i><em>0.49</em></div>
+<div class="bar"><span>Leavers caught, improved</span><i class="pk" style="width:60.1%"></i><em>0.60</em></div>
+</div>
+<p>The basic model looks accurate (86.7 %) only because most customers stay: it misses 300 of the 584 leavers. The improved model (2,881 parameters) catches <b>351</b> of them (recall 0.49 → 0.60) at a small cost in accuracy (85.5 %). For a bank, finding leavers is the point, so this trade is worth it.</p>
+<div class="note">The journal shows 83.4 %. Neural-network results change with random starting weights and library versions; your code fixes the seed with <code>keras.utils.set_random_seed(42)</code>, so it always gives 86.7 % on the same setup.</div>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why sigmoid in the last layer?</b><span>It squashes the output to 0–1, a probability for the binary class.</span></div>
+<div><b>Why is accuracy misleading here?</b><span>Classes are imbalanced (80/20); predicting "stays" for everyone already gives about 80 %.</span></div>
+<div><b>Normalisation vs standardisation?</b><span>Min-max scales to 0–1: (x − min)/(max − min). Standardisation gives mean 0, std 1: (x − μ)/σ. The code uses standardisation.</span></div>
+<div><b>What is overfitting?</b><span>The model learns noise of the training data and does worse on new data; dropout and more data reduce it.</span></div>
+<div><b>Why fit the scaler on train only?</b><span>So no information from the test set leaks into training.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== B4 ===================== -->
+<section class="band p" id="b4"><div class="wrap">
+<h2>B4 Diabetes KNN: 71.9 % accuracy, 28.1 % error rate</h2>
+<p class="tag">Group B, Assignment 4 · <code>knn_diabetes_college.ipynb</code> · Implement KNN on diabetes.csv and compute the confusion matrix, accuracy, error rate, precision and recall.</p>
+<div class="cols">
+<div>
+<h3>What the notebook does</h3>
+<ol>
+<li>Loads <code>diabetes.csv</code>: 768 patients, 8 medical features (Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, Pedigree, Age) and <code>Outcome</code> (1 = diabetes). No missing values.</li>
+<li>Standardises the features, splits 70 / 30 (231 test patients), <code>random_state=42</code>.</li>
+<li>Trains <code>KNeighborsClassifier(n_neighbors=7)</code> and predicts the test set.</li>
+<li>Prints the confusion matrix, accuracy, error rate, precision, recall and the classification report, and draws the matrix as a heatmap.</li>
+</ol>
+<h3>Concepts</h3>
+<p><b>KNN steps:</b> choose k → compute distance from the new point to every training point (Euclidean √Σ(xᵢ − yᵢ)² or Manhattan Σ|xᵢ − yᵢ|) → take the k nearest → majority class wins.</p>
+<p><b>Confusion matrix:</b> TN (healthy, predicted healthy), FP (healthy, predicted diabetic, Type I error), FN (diabetic, predicted healthy, Type II error), TP (diabetic, predicted diabetic).</p>
+<p><b>Why scale:</b> Insulin (0 to 846) would otherwise outweigh Pedigree (0.08 to 2.4) in the distance.</p>
+<p><b>k-fold cross-validation:</b> split data into k parts, test on each part once, average the scores; <b>GridSearchCV</b> uses it to pick the best k.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="cm"><div class="t">KNN (k = 7), 231 test patients</div><div></div><div class="h">Pred. no</div><div class="h">Pred. yes</div><div class="h">No diabetes</div><div class="v ok">123 TN</div><div class="v">28 FP</div><div class="h">Diabetes</div><div class="v">37 FN</div><div class="v ok">43 TP</div></div>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Metric</th><th>Formula</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Accuracy</td><td>(TP + TN) / total = 166 / 231</td><td class="hot">0.7186</td></tr>
+<tr><td>Error rate</td><td>(FP + FN) / total = 65 / 231</td><td>0.2814</td></tr>
+<tr><td>Precision</td><td>TP / (TP + FP) = 43 / 71</td><td>0.6056</td></tr>
+<tr><td>Recall</td><td>TP / (TP + FN) = 43 / 80</td><td>0.5375</td></tr>
+</tbody></table></div>
+<p>F1 is 0.79 for "no diabetes" and 0.57 for "diabetes". The model misses 37 of 80 diabetic patients (recall 0.54): in medicine false negatives are the dangerous errors, so recall matters more than accuracy here. These numbers match your journal exactly.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Error rate and accuracy?</b><span>Error rate = 1 − accuracy = 0.2814.</span></div>
+<div><b>Precision vs recall in simple words?</b><span>Precision: of those called diabetic, how many really are. Recall: of the real diabetics, how many were found.</span></div>
+<div><b>How could results improve?</b><span>Replace impossible zeros (Glucose, BMI, BloodPressure = 0 are missing values) with medians, tune k with GridSearchCV, try other models.</span></div>
+<div><b>Why is KNN called lazy?</b><span>It stores the data and does all the work at prediction time.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== B5 ===================== -->
+<section class="band p" id="b5"><div class="wrap">
+<h2>B5 Gradient descent: x walks from 3 to −5 in 595 steps</h2>
+<p class="tag">Group B, Assignment 5 · <code>gradient_descent.ipynb</code> · Find the local minimum of y = (x + 5)² starting from x = 3.</p>
+<div class="cols">
+<div>
+<h3>What the notebook does</h3>
+<ol>
+<li>Defines f(x) = (x + 5)² and its gradient f′(x) = 2(x + 5).</li>
+<li>Starts at x = 3 with learning rate 0.01, precision 0.000001 and at most 10,000 iterations.</li>
+<li>Repeats <code>x = prev_x − lr * grad(prev_x)</code> while the step |x − prev_x| is larger than the precision.</li>
+<li>Prints iterations 1–10 and every 100th, the final answer, and plots the curve with the visited points.</li>
+</ol>
+<div class="code"><pre><code>while step &gt; precision and iters &lt; max_iters:
+    prev_x = x
+    x = prev_x - lr * grad(prev_x)    # move against the gradient
+    step = abs(x - prev_x)
+    iters += 1</code></pre></div>
+<h3>Concepts</h3>
+<p><b>Gradient descent</b> is an iterative optimisation method: the gradient points uphill, so stepping in the <b>negative gradient</b> direction goes downhill towards a minimum. In ML it minimises the loss to find weights.</p>
+<p><b>Update rule:</b> x_new = x_old − α·f′(x_old), α = learning rate. Near the minimum the slope is small, so steps shrink automatically.</p>
+<p><b>Learning rate:</b> too small → very slow; too large → overshoots, oscillates or diverges. For this function α = 0.1 converges in about 66 steps and α ≥ 1 never converges.</p>
+<p><b>Stopping rule:</b> stop when the change in x is below the precision, or after the maximum iterations.</p>
+<p><b>Why exactly 595:</b> each step multiplies the distance to −5 by (1 − 2α) = 0.98, so x = −5 + 8·0.98ⁿ, and the step falls below 10⁻⁶ at n = 595.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="scrollt"><table>
+<thead><tr><th>Iteration</th><th class="n">x</th><th class="n">y</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="n">2.840000</td><td class="n">61.465600</td></tr>
+<tr><td>2</td><td class="n">2.683200</td><td class="n">59.031562</td></tr>
+<tr><td>3</td><td class="n">2.529536</td><td class="n">56.693912</td></tr>
+<tr><td>100</td><td class="n">−3.939044</td><td class="n">1.125629</td></tr>
+<tr><td>300</td><td class="n">−4.981340</td><td class="n">0.000348</td></tr>
+<tr><td>500</td><td class="n">−4.999672</td><td class="n">0.000000</td></tr>
+</tbody></table></div>
+<div class="figs">
+<div class="fig pk"><b>x ≈ −4.99995</b><span>local minimum (true answer −5)</span></div>
+<div class="fig"><b>595</b><span>iterations</span></div>
+</div>
+<p>First step by hand: gradient at 3 = 2(3 + 5) = 16; x = 3 − 0.01·16 = 2.84; y = (7.84)² = 61.4656.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Local vs global minimum?</b><span>(x + 5)² is convex, so its only local minimum is also the global one. Non-convex functions can trap gradient descent in a local minimum.</span></div>
+<div><b>Types of gradient descent?</b><span>Batch (all data per step), stochastic (one sample), mini-batch (a small group); B3's batch size 10 is mini-batch.</span></div>
+<div><b>Why the minus sign?</b><span>The gradient points to increase; we want the function to decrease.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== C1 ===================== -->
+<section class="band p" id="c1"><div class="wrap">
+<h2>C1 Spending Ether: fee = gas used × gas price</h2>
+<p class="tag">Group C, Assignment 1 · Install MetaMask and study the Ether spent per transaction.</p>
+<div class="cols">
+<div>
+<h3>What was done</h3>
+<ol>
+<li>Installed the MetaMask browser extension and created a wallet.</li>
+<li>Added a test network (a local Ethereum chain, chain ID 1337) and received 10 test ETH.</li>
+<li>Sent 0.05 ETH to another address; opened <b>Network fee → Advanced</b> and set the gas price to 20 Gwei (gas limit 21,000).</li>
+<li>Confirmed it and checked it in <b>Activity</b>; repeated the transfer at 2 Gwei and 40 Gwei to compare.</li>
+</ol>
+<h3>Concepts</h3>
+<p><b>Blockchain:</b> a decentralised, distributed ledger of blocks, each holding the hash of the previous one, so data is tamper-evident and no single authority controls it.</p>
+<p><b>Ether (ETH)</b> is Ethereum's currency. 1 ETH = 10⁹ Gwei = 10¹⁸ wei.</p>
+<p><b>Gas</b> measures computational work. A plain ETH transfer always uses <b>21,000 gas</b>; contract calls use more.</p>
+<p><b>Gas price</b> is how much Ether you pay per unit of gas. Since the London upgrade (EIP-1559) it is a <b>base fee</b> (burned) plus a <b>priority fee</b> (tip to the validator), capped by the max fee you set; MetaMask's Advanced screen shows these fields.</p>
+<p><b>Gas limit</b> is the most gas you allow; unused gas is refunded. A failed transaction still pays for the gas it used.</p>
+<p><b>MetaMask</b> is a browser wallet that stores your keys, signs transactions and connects websites (dApps) to Ethereum.</p>
+</div>
+<div>
+<h3>Your results</h3>
+<div class="bars">
+<div class="bar"><span>2 Gwei</span><i style="width:5%"></i><em>0.000042</em></div>
+<div class="bar"><span>20 Gwei</span><i class="pk" style="width:50%"></i><em>0.00042</em></div>
+<div class="bar"><span>40 Gwei</span><i style="width:100%"></i><em>0.00084</em></div>
+</div>
+<p>Fee in ETH for the same 0.05 ETH transfer. The gas used is always 21,000; only the price changes the fee.</p>
+<div class="figs">
+<div class="fig pk"><b>0.05042 ETH</b><span>total spent at 20 Gwei</span></div>
+</div>
+<p><b>Working:</b> 21,000 × 20 Gwei = 420,000 Gwei = 0.00042 ETH; total = 0.05 + 0.00042 = 0.05042 ETH. This matches the worked example in your journal.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why do transactions cost gas?</b><span>To pay validators for computing and to stop spam or infinite loops.</span></div>
+<div><b>What happens with a higher gas price?</b><span>Validators include it sooner, but it costs more Ether.</span></div>
+<div><b>Is gas the same as gas price?</b><span>No: gas is the amount of work, gas price is the cost of each unit.</span></div>
+<div><b>Why use a test network?</b><span>Its Ether is free and worthless, so you can practise without real money.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== C2 ===================== -->
+<section class="band p" id="c2"><div class="wrap">
+<h2>C2 MetaMask wallet: 12 words control everything</h2>
+<p class="tag">Group C, Assignment 2 · Create your own wallet using MetaMask for crypto transactions.</p>
+<div class="cols">
+<div>
+<h3>What was done</h3>
+<ol>
+<li>Opened MetaMask → <b>Create a new wallet</b> → <b>Use Secret Recovery Phrase</b>.</li>
+<li>Set a password of at least 8 characters.</li>
+<li>Revealed the 12-word Secret Recovery Phrase, wrote it down and confirmed the missing words.</li>
+<li>Opened the wallet: <b>Account 1</b> with a public address was created.</li>
+<li>Used <b>Receive</b> to show the address and QR code; then selected the test network, got test ETH and sent a transaction, which appears in <b>Activity</b>.</li>
+</ol>
+<h3>Concepts</h3>
+<p><b>Cryptocurrency:</b> digital money recorded on a public ledger (blockchain), verified by the network without a bank. Examples: Bitcoin, Ether.</p>
+<p><b>Private key:</b> the secret that signs transactions; whoever has it controls the funds. <b>Public key / address:</b> derived from the private key (the address is the last 20 bytes of the Keccak-256 hash of the public key), shared to receive funds.</p>
+<p><b>Secret Recovery Phrase (seed phrase):</b> 12 words from which all your private keys are generated (an <b>HD wallet</b>). It restores the wallet on any device. Never share it.</p>
+<p><b>Password</b> only unlocks MetaMask on this device; it cannot restore the wallet.</p>
+<p><b>Hot vs cold wallet:</b> hot (online software such as MetaMask) is convenient; cold (hardware such as Ledger) is offline and safer. MetaMask is <b>non-custodial</b>: you hold the keys, not a company.</p>
+</div>
+<div>
+<h3>How a transaction flows</h3>
+<ol>
+<li>You enter receiver, amount and fee in the wallet.</li>
+<li>The wallet <b>signs</b> it with your private key.</li>
+<li>It is <b>broadcast</b> to the network.</li>
+<li>Validators check the signature and balance (no double spending) and put it in a block.</li>
+<li>Status changes from Pending to <b>Confirmed</b>.</li>
+</ol>
+<p>The same address works on every Ethereum-compatible network (Ethereum, Linea, Base, Polygon…), which is why your Receive screen showed one address for many networks.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>What if you lose the recovery phrase?</b><span>If you also lose access to the device, the funds are gone for ever; nobody can reset it.</span></div>
+<div><b>Can someone send you ETH with your address only?</b><span>Yes; the address is public. Only spending needs the private key.</span></div>
+<div><b>What is a faucet?</b><span>A site that gives free test Ether for a test network.</span></div>
+<div><b>What is a dApp?</b><span>A decentralised application whose back end is smart contracts on a blockchain.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== C3 ===================== -->
+<section class="band p" id="c3"><div class="wrap">
+<h2>C3 Bank smart contract: deposit, withdraw, show balance</h2>
+<p class="tag">Group C, Assignment 3 · <code>MyBank.sol</code> (Solidity 0.6) · Write a smart contract on a test network for a customer's bank account.</p>
+<div class="cols">
+<div>
+<h3>The code, line by line</h3>
+<div class="code"><pre><code>mapping(address =&gt; uint) private balances;
+address public owner = msg.sender;
+event LogDepositeMade(address accountHolder, uint amount);
+
+function deposite() public payable returns (uint) {
+    require(msg.value &gt; 0, "Deposit must be greater than 0");
+    balances[msg.sender] += msg.value;
+    emit LogDepositeMade(msg.sender, msg.value);
+    return balances[msg.sender];
+}
+function withdraw(uint amount) public returns (uint) {
+    require(balances[msg.sender] &gt;= amount, "Insufficient balance");
+    balances[msg.sender] -= amount;
+    msg.sender.transfer(amount);
+    emit LogDepositeMade(msg.sender, amount);
+    return balances[msg.sender];
+}
+function viewBalance() public view returns (uint) {
+    return balances[msg.sender];
+}</code></pre></div>
+<ul>
+<li><b>mapping</b> is a key-value table: each customer's address → balance in wei. A missing key reads as 0.</li>
+<li><b>owner</b> stores who deployed the contract.</li>
+<li><b>msg.sender</b> is the caller's address; <b>msg.value</b> is the Ether (in wei) sent with the call.</li>
+<li><b>payable</b> lets <code>deposite</code> receive Ether.</li>
+<li><b>require</b> checks a condition; if false the transaction is <b>reverted</b> and every change is undone.</li>
+<li><b>event / emit</b> writes a log entry that apps can read.</li>
+<li><b>view</b> means it only reads data: calling it is free.</li>
+</ul>
+</div>
+<div>
+<h3>Concepts</h3>
+<p><b>Smart contract:</b> a program stored on the blockchain that runs automatically when called; once deployed it cannot be changed. <b>Solidity</b> is compiled to bytecode that runs on the <b>EVM</b>.</p>
+<p><b>Checks-Effects-Interactions:</b> withdraw first checks (<code>require</code>), then updates the balance, and only then sends Ether. If it sent first, a malicious contract could call withdraw again before its balance dropped: the <b>reentrancy attack</b> (the 2016 DAO hack).</p>
+<h3>Your results</h3>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Operation</th><th>Result</th><th>Gas</th></tr></thead>
+<tbody>
+<tr><td>Deploy</td><td>Contract created</td><td>351,922</td></tr>
+<tr><td>deposite, VALUE 5 ether</td><td>Balance 5 × 10¹⁸ wei</td><td>45,073</td></tr>
+<tr><td>withdraw 2 ether</td><td>Balance 3 × 10¹⁸ wei</td><td>35,316</td></tr>
+<tr><td>withdraw 9 ether</td><td class="hot">Reverted: Insufficient balance</td><td></td></tr>
+<tr><td>withdraw from another account</td><td class="hot">Reverted: Insufficient balance</td><td></td></tr>
+<tr><td>viewBalance</td><td>3000000000000000000 wei</td><td>free</td></tr>
+</tbody></table></div>
+<p>In MetaMask at 20 Gwei these cost about 0.007, 0.0009 and 0.0007 ETH.</p>
+<h4>Steps in Remix</h4>
+<ol>
+<li>remix.ethereum.org → new file <code>MyBank.sol</code>, paste the code.</li>
+<li>Solidity Compiler tab → version 0.6.12 → Compile.</li>
+<li>Deploy &amp; Run → environment Remix VM (or Injected Provider – MetaMask) → Deploy.</li>
+<li>Enter 5 Ether in VALUE → click <b>deposite</b>; click <b>viewBalance</b>; enter 2000000000000000000 (2 ETH in wei) → <b>withdraw</b>.</li>
+</ol>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Why is viewBalance free?</b><span>It changes nothing, so it runs locally on one node without a transaction.</span></div>
+<div><b>What does transfer do if it fails?</b><span>It reverts the whole transaction; it also forwards only 2,300 gas, limiting what the receiver can do.</span></div>
+<div><b>What is a revert?</b><span>Undoing all state changes of a failed transaction; the gas already used is still paid.</span></div>
+<div><b>Why are amounts in wei?</b><span>Solidity has no decimals; wei is the smallest unit (10⁻¹⁸ ETH).</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== C4 ===================== -->
+<section class="band p" id="c4"><div class="wrap">
+<h2>C4 Survey: who can read and who can write decides the type</h2>
+<p class="tag">Group C, Assignment 4 · <code>survey_report.html</code> · Survey report on types of blockchains and their real-time use cases.</p>
+<div class="cols">
+<div>
+<h3>Core concepts</h3>
+<ul>
+<li><b>Distributed ledger:</b> every node holds a copy, so there is no single point of failure.</li>
+<li><b>Immutability:</b> each block stores the previous block's hash; changing one block breaks every later hash.</li>
+<li><b>Hash function:</b> one-way, fixed-size output, a tiny input change gives a completely different hash (Bitcoin uses SHA-256).</li>
+<li><b>Digital signature:</b> sign with the private key, anyone verifies with the public key.</li>
+<li><b>Consensus:</b> how nodes agree on valid transactions and their order and prevent double spending.</li>
+<li><b>Smart contract:</b> code on the chain that runs automatically.</li>
+</ul>
+<h3>Consensus mechanisms</h3>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Mechanism</th><th>How</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td>Proof of Work</td><td>Miners solve a hash puzzle; costly in energy</td><td>Bitcoin</td></tr>
+<tr><td>Proof of Stake</td><td>Validators lock coins as stake</td><td>Ethereum since 2022</td></tr>
+<tr><td>Voting (Raft, PBFT)</td><td>Known nodes vote on each block</td><td>Hyperledger Fabric</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Types of blockchain</h3>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Type</th><th>Read</th><th>Write</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Public (permissionless)</td><td>Anyone</td><td>Anyone</td><td>Bitcoin, Ethereum</td></tr>
+<tr><td>Private (permissioned)</td><td>Members</td><td>One organisation</td><td>Hyperledger Fabric inside a company</td></tr>
+<tr><td>Consortium</td><td>Members</td><td>A group of organisations</td><td>Banks sharing a settlement ledger</td></tr>
+<tr><td>Hybrid</td><td>Part public</td><td>Controlled</td><td>Public proofs of private records</td></tr>
+</tbody></table></div>
+<p>Public chains are fully decentralised and transparent but slower; permissioned chains are faster and private but more centralised.</p>
+<h3>Real-time use cases</h3>
+<p>Cryptocurrency and DeFi · capital markets (faster settlement) · central bank digital currency · digital identity and certificates · supply chain tracking · healthcare records and drug authenticity · government records · energy trading · real estate tokenisation.</p>
+<h3>Challenges</h3>
+<p>Scalability (few transactions per second), energy use of Proof of Work, privacy on public chains, bugs in contracts that cannot be edited, unclear regulation.</p>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>Public vs private blockchain?</b><span>Public: anyone joins, reads and writes. Private: only invited members, controlled by an organisation.</span></div>
+<div><b>When is blockchain not needed?</b><span>When one trusted party owns the data; a normal database is simpler and faster.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== C5 ===================== -->
+<section class="band p" id="c5"><div class="wrap">
+<h2>C5 Student data contract: storing data is what costs gas</h2>
+<p class="tag">Group C, Assignment 5 · <code>StudentData.sol</code> (Solidity 0.8) · Create student data with structures, arrays and fallback, deploy it and observe transaction fee and gas.</p>
+<div class="cols">
+<div>
+<h3>The code</h3>
+<div class="code"><pre><code>struct Student {
+    uint rollNo;
+    string name;
+    uint marks;
+}
+Student[] private students;
+
+function addStudent(uint rollNo, string memory name, uint marks) public {
+    students.push(Student(rollNo, name, marks));
+}
+function getStudent(uint index) public view returns (Student memory) {
+    return students[index];
+}
+function count() public view returns (uint) {
+    return students.length;
+}
+receive() external payable {}       // accepts plain Ether
+fallback() external payable {}      // runs when no other function matches</code></pre></div>
+<ul>
+<li><b>Structure:</b> a user-defined type grouping fields of different types.</li>
+<li><b>Dynamic array:</b> <code>Student[]</code> grows with <code>push</code>; <code>length</code> gives the count.</li>
+<li><b>memory</b> is temporary data for a function call; <b>storage</b> is permanent on the chain.</li>
+<li><b>receive()</b> runs when plain Ether is sent with no data; <b>fallback()</b> runs when a call names a function that does not exist.</li>
+</ul>
+</div>
+<div>
+<h3>Your results (gas price 20 Gwei)</h3>
+<div class="scrollt"><table class="stack">
+<thead><tr><th>Transaction</th><th>Gas used</th><th>Fee (ETH)</th></tr></thead>
+<tbody>
+<tr><td>Deploy contract</td><td>545,007</td><td>0.01090014</td></tr>
+<tr><td>addStudent(1, Ram, 85)</td><td>112,380</td><td>0.0022476</td></tr>
+<tr><td>addStudent(2, Sita, 92)</td><td>95,292</td><td>0.00190584</td></tr>
+<tr><td>receive(): send 1 ETH</td><td>21,041</td><td>0.00042082</td></tr>
+<tr><td>fallback(): unknown call</td><td>21,193</td><td>0.00042386</td></tr>
+</tbody></table></div>
+<p>View calls cost nothing: <code>count()</code> → 2, <code>getStudent(0)</code> → 1, Ram, 85; <code>getStudent(5)</code> reverts (index out of range).</p>
+<h4>What to say about the numbers</h4>
+<ul>
+<li><b>Fee = gas used × gas price:</b> 545,007 × 20 Gwei = 10,900,140 Gwei = 0.0109 ETH.</li>
+<li><b>Deployment is the most expensive</b> because the contract's bytecode is stored on the chain.</li>
+<li><b>The first addStudent costs about 17,000 more</b> than the second: the first one writes the array length from 0 to 1, and writing a storage slot from zero to non-zero costs 20,000 gas; the second only changes an existing non-zero value.</li>
+<li><b>receive and fallback cost just over 21,000</b>, the base cost of any transaction, because they do almost nothing.</li>
+<li>In Remix, <b>transaction cost</b> = total gas charged (21,000 base + data + execution); <b>execution cost</b> = only the code's part.</li>
+</ul>
+<h3>Viva questions</h3>
+<div class="qa">
+<div><b>receive vs fallback?</b><span>receive: Ether with empty data. fallback: data that matches no function (or Ether when there is no receive).</span></div>
+<div><b>Why is storage expensive?</b><span>Every node keeps it for ever, so writing it is charged heavily.</span></div>
+<div><b>What is the EVM?</b><span>The Ethereum Virtual Machine that runs contract bytecode on every node.</span></div>
+<div><b>Why can a function return a struct?</b><span>ABI coder v2, default since Solidity 0.8, can encode structs.</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===================== Exam day ===================== -->
+<section class="band p" id="exam"><div class="wrap">
+<h2>Exam day: run the right file and explain in this order</h2>
+<div class="cols">
+<div>
+<h3>Which file to run</h3>
+<ul>
+<li><b>Group A:</b> <code>g++ fibonacci.cpp -o fibonacci</code> then <code>./fibonacci</code>. Same for each <code>.cpp</code>.</li>
+<li><b>Group B:</b> open the <code>_college.ipynb</code> notebook (it runs on the lab's libraries) and use Kernel → Restart Kernel and Run All Cells. Keep the dataset in the same folder.</li>
+<li><b>Group C:</b> Remix with compiler 0.6.12 for MyBank, 0.8.x for StudentData; MetaMask for C1 and C2.</li>
+</ul>
+<h3>Good inputs to type</h3>
+<ul>
+<li>A1: n = 7 (series 0 1 1 2 3 5 8, recursive steps 41).</li>
+<li>A2: 4 / B 1 / C 6 / A 5 / D 3.</li>
+<li>A3: 3 / 60 10 / 100 20 / 120 30 / 50 → 240.</li>
+<li>A4: 4 / 3 2 / 4 3 / 5 4 / 6 5 / 5 → 7.</li>
+<li>A5: n = 8, column 1, or n = 4, column 2 or 3.</li>
+</ul>
+</div>
+<div>
+<h3>How to explain any practical in a minute</h3>
+<ol>
+<li><b>Problem:</b> one line from the title.</li>
+<li><b>Method:</b> the technique (greedy, DP, backtracking, KNN, SVM, ANN, gradient descent, smart contract) and why it fits.</li>
+<li><b>Code walk:</b> input → main loop or model → output.</li>
+<li><b>Result:</b> the key number (for example 0.8297 R², 0.9381 accuracy, 595 iterations, 0.00042 ETH).</li>
+<li><b>Complexity or evaluation:</b> Big-O for Group A, metrics for Group B, gas for Group C.</li>
+<li><b>Improvement:</b> one sentence (memoization, tuning k, class weights, Checks-Effects-Interactions).</li>
+</ol>
+<p class="note">Group C was done on a local Ethereum test network (Ganache, chain ID 1337) instead of Sepolia; it behaves like the real network but its Ether is free, just like Remix VM.</p>
+</div>
+</div>
+<footer><p>All results on this page come from running your own code. Group B numbers are from the college versions of the notebooks.</p></footer>
+</div></section>
+
+<script>
+{
+  for (const pre of document.querySelectorAll('.code pre')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    });
+    pre.parentNode.insertBefore(b, pre);
+  }
+}
+</script>
+</body>
+</html>
